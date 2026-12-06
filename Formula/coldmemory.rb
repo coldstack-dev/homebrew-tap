@@ -3,8 +3,8 @@ class Coldmemory < Formula
 
   desc "Local-first AI agent memory with live file:line grounding and MCP"
   homepage "https://coldstack.dev"
-  url "https://files.pythonhosted.org/packages/71/bc/0ada617a6c20ff029bd50e399836a478557d9f45acbb11834952796462c1/coldmemory-0.3.7.tar.gz"
-  sha256 "f523a79582fcc9ff5e70e03f53e04be5a82b618d10be363bd0cad1f8256ab8dc"
+  url "https://files.pythonhosted.org/packages/74/b2/252c23f5fb4823e425c8364ee57e0e928a819bd8d554ec6dc0373f97013f/coldmemory-0.3.8.tar.gz"
+  sha256 "f96ae91dd9c0c8cfaf062cee873f1ad4e9f6ec2d2aead684cc2a4b7f2473860d"
   license "Apache-2.0"
 
   depends_on "python@3.13"
@@ -14,6 +14,9 @@ class Coldmemory < Formula
   end
 
   test do
+    demo_out = shell_output("#{bin}/coldmemory demo --json")
+    assert_match '"passed": true', demo_out
+
     notes = testpath/"notes"
     store = testpath/"store"
     notes.mkpath
