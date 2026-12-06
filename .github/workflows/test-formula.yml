@@ -1,0 +1,37 @@
+name: Test Homebrew Formula
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-formula:
+    runs-on: macos-latest
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    steps:
+      - name: Checkout tap
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Tap local checkout
+        run: |
+          brew tap coldstack-dev/tap "$GITHUB_WORKSPACE"
+          brew tap-info coldstack-dev/tap
+
+      - name: Audit formula
+        run: brew audit --formula --strict coldstack-dev/tap/coldmemory
+
+      - name: Install formula from source
+        run: brew install --build-from-source coldstack-dev/tap/coldmemory
+
+      - name: Test formula
+        run: brew test coldstack-dev/tap/coldmemory
