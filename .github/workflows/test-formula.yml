@@ -25,6 +25,7 @@ jobs:
       - name: Tap local checkout
         run: |
           brew tap coldstack-dev/tap "$GITHUB_WORKSPACE"
+          brew trust coldstack-dev/tap
           brew tap-info coldstack-dev/tap
 
       - name: Audit formula
