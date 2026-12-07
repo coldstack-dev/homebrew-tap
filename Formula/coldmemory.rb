@@ -3,8 +3,8 @@ class Coldmemory < Formula
 
   desc "Local-first AI agent memory with live file:line grounding and MCP"
   homepage "https://coldstack.dev"
-  url "https://files.pythonhosted.org/packages/b6/d6/e4b1723857c34e2713835c01079bdac88a393ebfd85733abbda1a7c6bdcc/coldmemory-0.5.0.tar.gz"
-  sha256 "e9175f072a727f7a2d226cbab3cc4c8f4c772fde0eb5ba677d4a9f99ee3e348c"
+  url "https://files.pythonhosted.org/packages/db/cf/a8efb691b2a83a531e442c50e947c56c14fff595f429b618f33bf5410e0d/coldmemory-0.5.1.tar.gz"
+  sha256 "58385627bdb48c925bf2cfb3bb1b153917354d5b668e83755159c97dd2549a40"
   license "Apache-2.0"
 
   depends_on "python@3.13"
